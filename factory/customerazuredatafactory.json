@@ -1,0 +1,16 @@
+{
+	"name": "customerazuredatafactory",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "3e328027-3268-403d-b0e1-cb660e4f34ce",
+		"tenantId": "68c5a13a-f3e8-4bb8-9dbf-d13675afad3c"
+	}
+}
