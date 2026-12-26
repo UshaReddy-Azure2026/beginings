@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "customerazuredatafactory"
+		},
+		"AzureDataLakeStorage1_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://devcustomerproject.dfs.core.windows.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "devcustomer.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "dev_customer"
+		},
+		"trigger1_properties_typeProperties_scope": {
+			"value": "/subscriptions/65eefad4-33f2-4d84-be50-14f86a9c78fe/resourceGroups/azure-signup-rg/providers/Microsoft.Storage/storageAccounts/devcustomerproject"
+		}
+	}
+}
