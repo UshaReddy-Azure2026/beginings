@@ -64,6 +64,29 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "FilterNew",
+				"type": "Filter",
+				"dependsOn": [
+					{
+						"activity": "Lookup1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get Metadata1').output.childItems",
+						"type": "Expression"
+					},
+					"condition": {
+						"value": "@and(and(equals(item().type, 'File'), and(startswith(item().name, 'orders_'), endswith(item().name, '.csv'))), not(contains(string(activity('Lookup1').output.value), concat('\"', item().name, '\"'))))",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"annotations": []
