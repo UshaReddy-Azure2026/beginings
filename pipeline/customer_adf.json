@@ -1,5 +1,5 @@
 {
-	"name": "pipeline1",
+	"name": "customer_adf",
 	"properties": {
 		"activities": [
 			{
@@ -32,6 +32,8 @@
 			{
 				"name": "Lookup1",
 				"type": "Lookup",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Get Metadata1",
