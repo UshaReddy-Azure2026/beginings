@@ -24,6 +24,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
@@ -203,7 +204,10 @@
 								"scripts": [
 									{
 										"type": "NonQuery",
-										"text": "@concat('INSERT INTO ctl.file_copy_log (source_file_name, landed_file_name, bytes_copied, status, run_id) VALUES (''', item().name, ''', ''', replace(item().name, '.csv', ''), '_', formatDateTime(pipeline().TriggerTime, 'yyyyMMdd_HHmmss'), '.parquet', ''', ', string(activity('Copy data1').output.dataWritten), ', ''Success'', ''', pipeline().RunId, ''')')"
+										"text": {
+											"value": "@concat('INSERT INTO ctl.file_copy_log (source_file_name, landed_file_name, bytes_copied, status, run_id) VALUES (''', item().name, ''', ''', replace(item().name, '.csv', ''), '_', formatDateTime(pipeline().TriggerTime, 'yyyyMMdd_HHmmss'), '.parquet', ''', ', string(activity('Copy data1').output.dataWritten), ', ''Success'', ''', pipeline().RunId, ''')')",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
@@ -214,9 +218,9 @@
 							"type": "Script",
 							"dependsOn": [
 								{
-									"activity": "Script1",
+									"activity": "Copy data1",
 									"dependencyConditions": [
-										"Succeeded"
+										"Failed"
 									]
 								}
 							],
