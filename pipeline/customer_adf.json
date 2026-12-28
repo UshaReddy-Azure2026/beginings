@@ -240,7 +240,10 @@
 								"scripts": [
 									{
 										"type": "NonQuery",
-										"text": "@concat('INSERT INTO ctl.file_copy_log (source_file_name, status, run_id) VALUES (''', item().name, ''', ''Failed'', ''', pipeline().RunId, ''')')"
+										"text": {
+											"value": "@concat('INSERT INTO ctl.file_copy_log (source_file_name, status, run_id) VALUES (''', item().name, ''', ''Failed'', ''', pipeline().RunId, ''')')",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
@@ -359,6 +362,33 @@
 									"recursive": true,
 									"enablePartitionDiscovery": false
 								}
+							}
+						},
+						{
+							"name": "Notebook1",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "Script2",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/ushareddy199607@gmail.com/begining/001_bronze"
+							},
+							"linkedServiceName": {
+								"referenceName": "AzureDatabricks2",
+								"type": "LinkedServiceReference"
 							}
 						}
 					]
