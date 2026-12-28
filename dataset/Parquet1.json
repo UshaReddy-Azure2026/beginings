@@ -19,7 +19,7 @@
 					"value": "@dataset().filename",
 					"type": "Expression"
 				},
-				"folderPath": "landing",
+				"folderPath": "landing2",
 				"fileSystem": "customer"
 			},
 			"compressionCodec": "snappy"
