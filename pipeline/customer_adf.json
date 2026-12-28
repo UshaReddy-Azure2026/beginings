@@ -390,6 +390,33 @@
 								"referenceName": "AzureDatabricks2",
 								"type": "LinkedServiceReference"
 							}
+						},
+						{
+							"name": "Notebook2",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "Notebook1",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": "/Users/ushareddy199607@gmail.com/002_silver"
+							},
+							"linkedServiceName": {
+								"referenceName": "AzureDatabricks2",
+								"type": "LinkedServiceReference"
+							}
 						}
 					]
 				}
