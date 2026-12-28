@@ -6,7 +6,8 @@
 		"type": "AzureDatabricks",
 		"typeProperties": {
 			"domain": "https://adb-7405612324363858.18.azuredatabricks.net",
-			"existingClusterId": "1228-111221-ocb0c52a"
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/65eefad4-33f2-4d84-be50-14f86a9c78fe/resourceGroups/azure-signup-rg/providers/Microsoft.Databricks/workspaces/dev2_customer"
 		}
 	}
 }
